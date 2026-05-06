@@ -1,0 +1,34 @@
+flowchart LR
+    Patient(("👤 Patient"))
+    Admin(("👤 Admin"))
+
+    subgraph System ["Home Care Management System"]
+        direction TB
+        UC1([Login / Signup])
+        UC2([Submit Care Request])
+        UC3([View Request Status])
+        UC4([Provide Feedback])
+        UC6([Assign Caregiver])
+        UC7([Self Dispatch from Pool])
+        UC8([Accept / Reject Request])
+        UC9([Update Service Status])
+        UC11([View Caregiver Metrics])
+    end
+
+    Caregiver(("👤 Caregiver"))
+
+    Patient --> UC1
+    Patient --> UC2
+    Patient --> UC3
+    Patient --> UC4
+    
+    Admin --> UC1
+    Admin --> UC6
+    Admin --> UC11
+
+    UC1 <-- Caregiver
+    UC7 <-- Caregiver
+    UC8 <-- Caregiver
+    UC9 <-- Caregiver
+
+    UC6 -.->|Updates| UC3
